@@ -378,7 +378,7 @@ document.getElementById('designPhotoInput').addEventListener('change', async (e)
     e.target.value = '';
     preview.removeAttribute('src');
     preview.style.display = 'none';
-    statusMsg.style.color = '#d32f2f';
+    statusMsg.style.color = '#333';
     statusMsg.textContent = 'Choose an image smaller than 10 MB.';
     return;
   }
@@ -390,7 +390,7 @@ document.getElementById('designPhotoInput').addEventListener('change', async (e)
   } else {
     preview.removeAttribute('src');
     preview.style.display = 'none';
-    statusMsg.style.color = '#d32f2f';
+    statusMsg.style.color = '#333';
     statusMsg.textContent = 'Could not read that photo. Try another image.';
   }
 });
@@ -441,7 +441,7 @@ document.getElementById('designNameInput').addEventListener('input', (e) => {
   matches.forEach((m) => {
     const chip = document.createElement('span');
     chip.textContent = m.designName;
-    chip.style.cssText = 'display:inline-block; background:#fff3cd; border:1px solid #ffeeba; padding:2px 6px; border-radius:4px; margin:2px 4px 2px 0; cursor:pointer;';
+  chip.style.cssText = 'display:inline-block; background:#f5f5f5; border:1px solid #ccc; color:#333; padding:2px 6px; border-radius:4px; margin:2px 4px 2px 0; cursor:pointer;';
     chip.addEventListener('click', () => {
       e.target.value = m.designName;
       e.target.dispatchEvent(new Event('input'));
@@ -475,7 +475,7 @@ document.getElementById('saveDesignBtn').addEventListener('click', async () => {
   const designName = nameInput.value.trim();
 
   if (!designName) {
-    statusMsg.style.color = '#d32f2f';
+    statusMsg.style.color = '#333';
     statusMsg.textContent = 'Please enter a Design Name first.';
     nameInput.focus();
     return;
@@ -512,13 +512,13 @@ document.getElementById('saveDesignBtn').addEventListener('click', async () => {
     currentCompressedPhoto = null;
     saveBox.style.display = 'none';
 
-    statusMsg.style.color = '#2e7d32';
+    statusMsg.style.color = '#333';
     statusMsg.textContent = existing ? `Replaced "${designName}"!` : `Saved "${designName}"!`;
     setTimeout(() => { statusMsg.textContent = ''; }, 3000);
 
     await updateSavedBadge();
   } catch (err) {
-    statusMsg.style.color = '#d32f2f';
+    statusMsg.style.color = '#333';
     statusMsg.textContent = 'Error saving design. Storage may be full.';
   } finally {
     saveButton.disabled = false;
