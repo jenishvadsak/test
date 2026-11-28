@@ -277,6 +277,18 @@ async function deleteDesignFromDB(id) {
   });
 }
 
+async function deleteDesignsFromDB(ids) {
+  const db = await openDesignsDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    ids.forEach((id) => store.delete(id));
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('Delete was cancelled.')); };
+  });
+}
+
 // Compress uploaded image so dozens of designs store smoothly offline
 function compressImage(file, maxWidth = 800, quality = 0.75) {
   return new Promise((resolve) => {
@@ -322,6 +334,7 @@ function compressImage(file, maxWidth = 800, quality = 0.75) {
 // ==========================================
 let currentCompressedPhoto = null;
 let allSavedDesignsCache = [];
+const selectedDesignIds = new Set();
 
 function switchTab(tabName) {
   const calcPage = document.getElementById('calculatorPage');
@@ -515,12 +528,29 @@ document.getElementById('saveDesignBtn').addEventListener('click', async () => {
 
 async function updateSavedBadge() {
   allSavedDesignsCache = await getAllDesignsFromDB();
+  const savedIds = new Set(allSavedDesignsCache.map((item) => item.id));
+  selectedDesignIds.forEach((id) => {
+    if (!savedIds.has(id)) selectedDesignIds.delete(id);
+  });
   document.getElementById('savedCountBadge').textContent = allSavedDesignsCache.length;
 }
 
 async function refreshSavedDesigns() {
   await updateSavedBadge();
   renderFilteredDesigns();
+}
+
+function updateSelectionControls(visibleDesigns = []) {
+  const countEl = document.getElementById('selectedDesignCount');
+  const selectAllEl = document.getElementById('selectAllDesigns');
+  const deleteButton = document.getElementById('deleteSelectedDesignsBtn');
+  const selectedCount = selectedDesignIds.size;
+  countEl.textContent = `${selectedCount} selected`;
+  deleteButton.disabled = selectedCount === 0;
+
+  const selectedVisibleCount = visibleDesigns.filter((item) => selectedDesignIds.has(item.id)).length;
+  selectAllEl.checked = visibleDesigns.length > 0 && selectedVisibleCount === visibleDesigns.length;
+  selectAllEl.indeterminate = selectedVisibleCount > 0 && selectedVisibleCount < visibleDesigns.length;
 }
 
 function escapeHTML(str) {
@@ -550,6 +580,8 @@ function renderFilteredDesigns() {
     if (sortBy === 'name') return a.designName.localeCompare(b.designName);
     return b.createdAt - a.createdAt; // newest
   });
+
+  updateSelectionControls(filtered);
 
   if (filtered.length === 0) {
     listEl.innerHTML = '<p style="color:#666; text-align:center; grid-column:1/-1;">No saved designs found.</p>';
@@ -582,6 +614,9 @@ function renderFilteredDesigns() {
     return `
       <div class="design-card">
         <div class="design-card-header">
+          <label class="design-select-label" aria-label="Select design">
+            <input type="checkbox" class="design-select" data-design-id="${item.id}" ${selectedDesignIds.has(item.id) ? 'checked' : ''}>
+          </label>
           ${photoHTML}
           <div>
             <h4 class="design-title">${escapeHTML(item.designName)}</h4>
@@ -685,8 +720,50 @@ async function loadSavedDesign(id) {
 async function removeSavedDesign(id) {
   if (!confirm('Delete this saved design?')) return;
   await deleteDesignFromDB(id);
+  selectedDesignIds.delete(id);
   await refreshSavedDesigns();
 }
+
+document.getElementById('selectAllDesigns').addEventListener('change', (e) => {
+  const visibleIds = Array.from(document.querySelectorAll('#savedDesignsList .design-select'))
+    .map((checkbox) => Number(checkbox.dataset.designId));
+  visibleIds.forEach((id) => {
+    if (e.target.checked) selectedDesignIds.add(id);
+    else selectedDesignIds.delete(id);
+  });
+  renderFilteredDesigns();
+});
+
+document.getElementById('savedDesignsList').addEventListener('change', (e) => {
+  if (!e.target.matches('.design-select')) return;
+  const id = Number(e.target.dataset.designId);
+  if (e.target.checked) selectedDesignIds.add(id);
+  else selectedDesignIds.delete(id);
+  updateSelectionControls(Array.from(document.querySelectorAll('#savedDesignsList .design-select'))
+    .map((checkbox) => allSavedDesignsCache.find((item) => item.id === Number(checkbox.dataset.designId)))
+    .filter(Boolean));
+});
+
+document.getElementById('deleteSelectedDesignsBtn').addEventListener('click', async (e) => {
+  const ids = Array.from(selectedDesignIds);
+  if (!ids.length || !confirm(`Delete all ${ids.length} selected designs? This cannot be undone.`)) return;
+
+  const button = e.currentTarget;
+  const status = document.getElementById('bulkDeleteStatus');
+  button.disabled = true;
+  button.textContent = 'Deleting…';
+  status.textContent = '';
+  try {
+    await deleteDesignsFromDB(ids);
+    ids.forEach((id) => selectedDesignIds.delete(id));
+    await refreshSavedDesigns();
+  } catch (err) {
+    status.textContent = 'Could not delete the selected designs. Please try again.';
+  } finally {
+    button.textContent = 'Delete Selected';
+    renderFilteredDesigns();
+  }
+});
 
 // Search & Filter Event Listeners
 document.getElementById('searchDesignInput').addEventListener('input', renderFilteredDesigns);

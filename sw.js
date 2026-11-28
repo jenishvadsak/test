@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fabric-calc-v11';
+const CACHE_NAME = 'fabric-calc-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,27 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  const isUpdateableAppFile = event.request.mode === 'navigate'
+    || url.pathname.endsWith('/index.html')
+    || url.pathname.endsWith('/app.js');
+
+  if (isUpdateableAppFile) {
+    event.respondWith(
+      fetch(event.request)
+        .then(async (response) => {
+          if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(event.request, response.clone());
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(event.request))
+          || caches.match(new URL('index.html', self.registration.scope).href))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => response || fetch(event.request))
   );

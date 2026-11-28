@@ -7,6 +7,7 @@
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
       <meta name="theme-color" content="#3367D6">
       <meta name="description" content="Fabric production cost calculator">
+      <meta http-equiv="refresh" content="300">
       <title>Fabric Cost Calculator</title>
       <link rel="manifest" href="manifest.json">
       <link rel="apple-touch-icon" href="icon-192.png">
@@ -183,10 +184,13 @@
          .btn-primary:disabled { background:#9e9e9e; cursor:not-allowed; }
          .save-msg { margin-top:8px; font-size:14px; font-weight:bold; color:#2e7d32; }
          #savedDesignsPage .filter-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:14px; background:#f9f9f9; padding:10px; border-radius:8px; border:1px solid #ddd; }
+         #savedDesignsPage .filter-bar select { min-width:0; height:44px; min-height:44px; line-height:1.25; padding:10px 32px 10px 8px; }
          #savedDesignsPage .full-width { grid-column:1/-1; }
          #savedDesignsPage .design-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:14px; }
          #savedDesignsPage .design-card { min-width:0; border:1px solid #ddd; border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.06); }
          #savedDesignsPage .design-card-header { display:flex; gap:12px; padding:12px; align-items:center; min-width:0; border-bottom:1px solid #eee; }
+         #savedDesignsPage .design-select-label { display:flex; align-items:center; margin:0; flex:0 0 auto; }
+         #savedDesignsPage .design-select { width:18px; height:18px; margin:0; }
          #savedDesignsPage .design-thumb, #savedDesignsPage .design-no-photo { width:80px; height:80px; border-radius:6px; flex:0 0 80px; }
          #savedDesignsPage .design-thumb { object-fit:cover; background:#eee; border:1px solid #ddd; cursor:pointer; }
          #savedDesignsPage .design-no-photo { display:flex; align-items:center; justify-content:center; background:#f0f0f0; border:1px dashed #ccc; font-size:11px; color:#777; text-align:center; }
@@ -199,6 +203,12 @@
          #savedDesignsPage .mini-table { width:100%; min-width:0; border-collapse:collapse; margin-top:8px; font-size:12px; }
          #savedDesignsPage .mini-table th, #savedDesignsPage .mini-table td { border:1px solid #ddd; padding:4px; text-align:center; overflow-wrap:anywhere; }
          #savedDesignsPage .card-actions { display:flex; gap:8px; padding:10px 12px; }
+         #savedDesignsPage .bulk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 12px; }
+         #savedDesignsPage .bulk-actions label { display:flex; align-items:center; gap:6px; margin:0; }
+         #savedDesignsPage .bulk-actions input { width:18px; height:18px; margin:0; }
+         #savedDesignsPage .bulk-actions button { padding:8px 12px; border:1px solid #d32f2f; border-radius:5px; background:#fff; color:#d32f2f; font-weight:bold; cursor:pointer; min-height:40px; }
+         #savedDesignsPage .bulk-actions button:disabled { opacity:.5; cursor:not-allowed; }
+         #savedDesignsPage .bulk-status { color:#d32f2f; font-size:13px; }
          #savedDesignsPage .btn-load, #savedDesignsPage .btn-delete { padding:8px; border-radius:5px; font-weight:bold; font-size:14px; cursor:pointer; min-height:40px; }
          #savedDesignsPage .btn-load { flex:2; background:#3367D6; color:#fff; border:0; }
          #savedDesignsPage .btn-delete { flex:1; background:#fff; color:#d32f2f; border:1px solid #d32f2f; }
@@ -392,6 +402,12 @@
                <option value="newest">Newest First</option><option value="oldest">Oldest First</option>
                <option value="costLow">Cost: Low to High</option><option value="costHigh">Cost: High to Low</option><option value="name">Name: A to Z</option>
             </select></div>
+         </div>
+         <div class="bulk-actions">
+            <label><input type="checkbox" id="selectAllDesigns"> Select all shown</label>
+            <span id="selectedDesignCount">0 selected</span>
+            <button type="button" id="deleteSelectedDesignsBtn" disabled>Delete Selected</button>
+            <span id="bulkDeleteStatus" class="bulk-status" role="status" aria-live="polite"></span>
          </div>
          <div id="savedDesignsList" class="design-grid"></div>
       </div>
