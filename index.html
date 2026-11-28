@@ -11,83 +11,29 @@
       <link rel="manifest" href="manifest.json">
       <link rel="apple-touch-icon" href="icon-192.png">
       <style>
-         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-         html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
+         * {
+         box-sizing: border-box;
+         -webkit-tap-highlight-color: transparent;
+         }
          body {
-            padding: 15px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.4;
-            color: #222;
-            background: #fff;
-            -webkit-text-size-adjust: 100%;
+         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+         padding: 15px;
+         margin: 0;
+         max-width: 100vw;
+         overflow-x: hidden;
+         line-height: 1.4;
+         -webkit-text-size-adjust: 100%;
          }
-         h2 { font-size: 1.5rem; margin: 0 0 1rem; }
-         @keyframes pageFadeIn {
-         0% { opacity: 0; transform: translateY(6px); }
-         100% { opacity: 1; transform: translateY(0); }
-         }
-         .page-animate {
-         animation: pageFadeIn 0.2s ease-out both;
-         }
-         .nav-tabs {
-         display: flex;
-         gap: 8px;
-         margin-bottom: 16px;
-         border-bottom: 2px solid #e0e0e0;
-         padding-bottom: 8px;
-         }
-         .nav-tab {
-         flex: 1;
-         padding: 10px;
-         font-size: 15px;
-         font-weight: bold;
-         border: 1px solid #ddd;
-         border-radius: 6px;
-         background-color: #f5f5f5;
-         color: #333;
-         cursor: pointer;
-         text-align: center;
-         min-height: 42px;
-         transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-         }
-         .nav-tab:active {
-         transform: scale(0.98);
-         }
-         .nav-tab.active {
-         background-color: #3367D6;
-         color: #fff;
-         border-color: #3367D6;
-         }
-         .badge {
-         background: rgba(255,255,255,0.25);
-         padding: 1px 6px;
-         border-radius: 10px;
-         font-size: 12px;
-         margin-left: 4px;
-         }
-         .nav-tab:not(.active) .badge {
-         background: #ddd;
-         color: #333;
-         }
-         .top-inputs {
-         display: grid;
-         grid-template-columns: 1fr;
-         gap: 10px;
-         margin-bottom: 8px;
-         }
-         .top-inputs label {
-         margin-bottom: 0;
-         }
-         .table-wrap {
-         width: 100%;
-         overflow-x: auto;
-         -webkit-overflow-scrolling: touch;
-         margin-top: 10px;
+         h2 {
+         font-size: 1.5rem;
+         margin-bottom: 1rem;
          }
          table {
          border-collapse: collapse;
          width: 100%;
-         min-width: 520px;
+         overflow-x: auto;
+         display: block;
+         -webkit-overflow-scrolling: touch;
          }
          th, td {
          border: 1px solid #ccc;
@@ -100,30 +46,15 @@
          position: sticky;
          top: 0;
          }
-         td input[type="number"] {
-         min-width: 68px;
-         text-align: center;
-         padding: 6px;
-         }
-         input[type="number"], input[type="text"], input[type="search"], select {
+         input[type="number"] {
          width: 100%;
          max-width: 100%;
          font-size: 16px;
          padding: 8px;
          border: 1px solid #ddd;
          border-radius: 4px;
-         background-color: #fff;
-         color: #222;
-         min-height: 38px;
-         }
-         input[type="number"] {
          -webkit-appearance: none;
          -moz-appearance: textfield;
-         }
-         input[type="file"] {
-         width: 100%;
-         font-size: 14px;
-         padding: 6px 0;
          }
          input[type="number"]::-webkit-inner-spin-button,
          input[type="number"]::-webkit-outer-spin-button {
@@ -133,20 +64,10 @@
          input:disabled {
          background-color: #f5f5f5;
          }
-         button { font: inherit; }
          .result {
          margin-top: 12px;
          font-weight: bold;
          font-size: 15px;
-         }
-         .results-grid {
-         display: grid;
-         grid-template-columns: 1fr;
-         gap: 12px;
-         margin-top: 12px;
-         }
-         .results-grid .result {
-         margin-top: 0;
          }
          details {
          margin-top: 15px;
@@ -175,7 +96,12 @@
          margin-bottom: 8px;
          font-size: 14px;
          }
-         .material-wrapper { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+         .material-wrapper {
+         display: grid;
+         grid-template-columns: 1fr;
+         gap: 10px;
+         margin-top: 10px;
+         }
          .feeder-config {
          display: grid;
          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -198,7 +124,6 @@
          font-size: 14px;
          padding: 6px;
          height: 32px;
-         min-height: 32px;
          }
          .compact-label {
          font-size: 12px;
@@ -216,402 +141,230 @@
          border-radius: 5px;
          z-index: 1000;
          display: none;
-         cursor: pointer;
          }
-         .save-box {
-         margin-top: 18px;
-         padding: 12px;
-         border: 1px solid #c5d6f5;
-         background-color: #f4f8ff;
-         border-radius: 8px;
-         }
-         .save-box h3 {
-         margin: 0 0 10px 0;
-         font-size: 16px;
-         color: #1e469a;
-         }
-         .similar-hint {
-         font-size: 13px;
-         color: #856404;
-         margin: -4px 0 8px 0;
-         }
-         .photo-preview {
-         max-width: 120px;
-         max-height: 120px;
-         border-radius: 6px;
-         border: 1px solid #ccc;
-         margin-top: 6px;
-         display: none;
-         object-fit: cover;
-         animation: pageFadeIn 0.2s ease-out both;
-         }
-         .btn-primary {
+         select {
          width: 100%;
-         padding: 11px;
-         background-color: #2e7d32;
-         color: white;
-         border: none;
-         border-radius: 6px;
-         font-size: 16px;
-         font-weight: bold;
-         cursor: pointer;
-         margin-top: 8px;
-         min-height: 44px;
-         transition: transform 0.1s ease, opacity 0.15s ease;
-         }
-         .btn-primary:active:not(:disabled) {
-         transform: scale(0.98);
-         }
-         .btn-primary:disabled {
-         background-color: #9e9e9e;
-         cursor: not-allowed;
-         }
-         .save-msg {
-         margin-top: 8px;
-         font-size: 14px;
-         font-weight: bold;
-         color: #2e7d32;
-         }
-         .filter-bar {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-         gap: 8px;
-         margin-bottom: 14px;
-         background: #f9f9f9;
-         padding: 10px;
-         border-radius: 8px;
-         border: 1px solid #ddd;
-         }
-         .filter-bar .full-width {
-         grid-column: 1 / -1;
-         }
-         .design-grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-         gap: 14px;
-         }
-         .design-card {
-         border: 1px solid #ddd;
-         border-radius: 8px;
-         overflow: hidden;
-         background: #fff;
-         box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-         animation: pageFadeIn 0.2s ease-out both;
-         min-width: 0;
-         }
-         .design-card-header {
-         display: flex;
-         gap: 12px;
-         padding: 12px;
-         align-items: center;
-         min-width: 0;
-         border-bottom: 1px solid #eee;
-         }
-         .design-thumb {
-         width: 80px;
-         height: 80px;
-         border-radius: 6px;
-         object-fit: cover;
-         background-color: #eee;
-         border: 1px solid #ddd;
-         flex-shrink: 0;
-         cursor: pointer;
-         }
-         .design-no-photo {
-         width: 80px;
-         height: 80px;
-         border-radius: 6px;
-         background-color: #f0f0f0;
-         border: 1px dashed #ccc;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         font-size: 11px;
-         color: #777;
-         text-align: center;
-         flex-shrink: 0;
-         }
-         .design-title {
-         font-size: 17px;
-         font-weight: bold;
-         margin: 0 0 4px 0;
-         word-break: break-word;
-         overflow-wrap: anywhere;
-         }
-         .design-meta {
-         font-size: 12px;
-         color: #666;
-         margin-bottom: 4px;
-         overflow-wrap: anywhere;
-         }
-         .design-cost-pill {
-         display: inline-block;
-         background: #e8f5e9;
-         color: #1b5e20;
-         font-weight: bold;
-         padding: 3px 8px;
-         border-radius: 4px;
-         font-size: 14px;
-         }
-         .design-details {
-         margin: 0;
-         border: none;
-         border-radius: 0;
-         padding: 10px 12px;
-         font-size: 13px;
-         background: #fafafa;
-         border-bottom: 1px solid #eee;
-         }
-         .design-details summary {
-         font-weight: bold;
-         color: #3367D6;
-         cursor: pointer;
-         }
-         .detail-list {
-         margin: 8px 0 0 0;
-         padding-left: 0;
-         list-style: none;
-         line-height: 1.6;
-         }
-         .mini-table {
-         width: 100%;
-         min-width: 0;
-         border-collapse: collapse;
-         margin-top: 8px;
-         font-size: 12px;
-         }
-         .mini-table th, .mini-table td {
-         border: 1px solid #ddd;
-         padding: 4px;
-         text-align: center;
-         overflow-wrap: anywhere;
-         }
-         .card-actions {
-         display: flex;
-         gap: 8px;
-         padding: 10px 12px;
-         }
-         .btn-load {
-         flex: 2;
-         padding: 8px;
-         background-color: #3367D6;
-         color: #fff;
-         border: none;
-         border-radius: 5px;
-         font-weight: bold;
-         font-size: 14px;
-         cursor: pointer;
-         min-height: 40px;
-         }
-         .btn-delete {
-         flex: 1;
-         padding: 8px;
-         background-color: #fff;
-         color: #d32f2f;
-         border: 1px solid #d32f2f;
-         border-radius: 5px;
-         font-weight: bold;
-         font-size: 14px;
-         cursor: pointer;
-         min-height: 40px;
-         }
-         .img-modal {
-         display: none;
-         position: fixed;
-         inset: 0;
-         background: rgba(0,0,0,0.85);
-         z-index: 2000;
-         align-items: center;
-         justify-content: center;
-         padding: 15px;
-         }
-         .img-modal img {
          max-width: 100%;
-         max-height: 90vh;
-         border-radius: 8px;
-         animation: pageFadeIn 0.2s ease-out both;
+         font-size: 16px;
+         padding: 8px;
+         border: 1px solid #ddd;
+         border-radius: 4px;
+         background-color: #fff;
          }
          @media (max-width: 480px) {
-            body { padding: 10px; }
-            .top-inputs { grid-template-columns: 1fr; }
-            .feeder-config { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
-            th, td { padding: 6px; font-size: 13px; }
-            .nav-tabs { gap: 6px; }
-            .nav-tab { padding: 9px 6px; font-size: 14px; }
-            .filter-bar { grid-template-columns: 1fr; }
-            .filter-bar .full-width { grid-column: auto; }
-            .design-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-            .design-card-header { gap: 9px; padding: 10px; align-items: flex-start; }
-            .design-thumb, .design-no-photo { width: 64px; height: 64px; }
-            .design-title { font-size: 16px; }
-            .design-cost-pill { font-size: 13px; }
-            .card-actions { padding: 9px 10px; }
+         body {
+         padding: 10px;
+         }
+         .feeder-config {
+         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+         }
+         input[type="number"] {
+         padding: 6px;
+         }
+         th, td {
+         padding: 6px;
+         font-size: 13px;
+         }
+         }
+         .nav-tabs { display:flex; gap:8px; margin:16px 0; border-bottom:2px solid #e0e0e0; padding-bottom:8px; }
+         .nav-tab { flex:1; padding:10px; font-size:15px; font-weight:bold; border:1px solid #ddd; border-radius:6px; background:#f5f5f5; color:#333; cursor:pointer; text-align:center; min-height:42px; }
+         .nav-tab.active { background:#3367D6; color:#fff; border-color:#3367D6; }
+         .badge { background:rgba(255,255,255,.25); padding:1px 6px; border-radius:10px; font-size:12px; margin-left:4px; }
+         .nav-tab:not(.active) .badge { background:#ddd; color:#333; }
+         .page-animate { animation:pageFadeIn .2s ease-out both; }
+         @keyframes pageFadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+         .save-box { margin-top:18px; padding:12px; border:1px solid #c5d6f5; background:#f4f8ff; border-radius:8px; }
+         .save-box h3 { margin:0 0 10px; font-size:16px; color:#1e469a; }
+         .save-box input[type="text"], #savedDesignsPage input[type="search"], #savedDesignsPage select { width:100%; max-width:100%; font-size:16px; padding:8px; border:1px solid #ddd; border-radius:4px; background:#fff; }
+         .save-box input[type="file"] { width:100%; font-size:14px; padding:6px 0; }
+         .similar-hint { font-size:13px; color:#856404; margin:-4px 0 8px; }
+         .photo-preview { max-width:120px; max-height:120px; border-radius:6px; border:1px solid #ccc; margin-top:6px; display:none; object-fit:cover; }
+         .btn-primary { width:100%; padding:11px; background:#2e7d32; color:#fff; border:0; border-radius:6px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:8px; min-height:44px; }
+         .btn-primary:disabled { background:#9e9e9e; cursor:not-allowed; }
+         .save-msg { margin-top:8px; font-size:14px; font-weight:bold; color:#2e7d32; }
+         #savedDesignsPage .filter-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:14px; background:#f9f9f9; padding:10px; border-radius:8px; border:1px solid #ddd; }
+         #savedDesignsPage .full-width { grid-column:1/-1; }
+         #savedDesignsPage .design-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:14px; }
+         #savedDesignsPage .design-card { min-width:0; border:1px solid #ddd; border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+         #savedDesignsPage .design-card-header { display:flex; gap:12px; padding:12px; align-items:center; min-width:0; border-bottom:1px solid #eee; }
+         #savedDesignsPage .design-thumb, #savedDesignsPage .design-no-photo { width:80px; height:80px; border-radius:6px; flex:0 0 80px; }
+         #savedDesignsPage .design-thumb { object-fit:cover; background:#eee; border:1px solid #ddd; cursor:pointer; }
+         #savedDesignsPage .design-no-photo { display:flex; align-items:center; justify-content:center; background:#f0f0f0; border:1px dashed #ccc; font-size:11px; color:#777; text-align:center; }
+         #savedDesignsPage .design-title { font-size:17px; font-weight:bold; margin:0 0 4px; overflow-wrap:anywhere; }
+         #savedDesignsPage .design-meta { font-size:12px; color:#666; margin-bottom:4px; overflow-wrap:anywhere; }
+         #savedDesignsPage .design-cost-pill { display:inline-block; background:#e8f5e9; color:#1b5e20; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:14px; }
+         #savedDesignsPage .design-details { margin:0; border:0; border-radius:0; padding:10px 12px; font-size:13px; background:#fafafa; border-bottom:1px solid #eee; }
+         #savedDesignsPage .design-details summary { font-weight:bold; color:#3367D6; cursor:pointer; }
+         #savedDesignsPage .detail-list { margin:8px 0 0; padding:0; list-style:none; line-height:1.6; }
+         #savedDesignsPage .mini-table { width:100%; min-width:0; border-collapse:collapse; margin-top:8px; font-size:12px; }
+         #savedDesignsPage .mini-table th, #savedDesignsPage .mini-table td { border:1px solid #ddd; padding:4px; text-align:center; overflow-wrap:anywhere; }
+         #savedDesignsPage .card-actions { display:flex; gap:8px; padding:10px 12px; }
+         #savedDesignsPage .btn-load, #savedDesignsPage .btn-delete { padding:8px; border-radius:5px; font-weight:bold; font-size:14px; cursor:pointer; min-height:40px; }
+         #savedDesignsPage .btn-load { flex:2; background:#3367D6; color:#fff; border:0; }
+         #savedDesignsPage .btn-delete { flex:1; background:#fff; color:#d32f2f; border:1px solid #d32f2f; }
+         .img-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:2000; align-items:center; justify-content:center; padding:15px; }
+         .img-modal img { max-width:100%; max-height:90vh; border-radius:8px; }
+         @media (max-width:480px) {
+            .nav-tabs { gap:6px; } .nav-tab { padding:9px 6px; font-size:14px; }
+            #savedDesignsPage .filter-bar { grid-template-columns:1fr; }
+            #savedDesignsPage .full-width { grid-column:auto; }
+            #savedDesignsPage .design-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+            #savedDesignsPage .design-card-header { gap:9px; padding:10px; align-items:flex-start; }
+            #savedDesignsPage .design-thumb, #savedDesignsPage .design-no-photo { width:64px; height:64px; flex-basis:64px; }
+            #savedDesignsPage .design-title { font-size:16px; } #savedDesignsPage .design-cost-pill { font-size:13px; }
+            #savedDesignsPage .card-actions { padding:9px 10px; }
          }
       </style>
    </head>
    <body>
       <h2>Fabric Cost Calculator</h2>
-
-      <!-- Navigation Tabs -->
-      <div class="nav-tabs">
-         <button type="button" class="nav-tab active" id="tabCalc" onclick="switchTab('calc')">Calculator</button>
-         <button type="button" class="nav-tab" id="tabSaved" onclick="switchTab('saved')">Saved Designs <span class="badge" id="savedCountBadge">0</span></button>
-      </div>
-
-      <!-- PAGE 1: CALCULATOR -->
       <div id="calculatorPage">
-         <div class="top-inputs">
-            <label>Pick on Loom: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick"></label>
-            <label>
-               Panno (Machine Width): 
-               <select id="panno">
-                  <option value="50">50</option>
-                  <option value="150">150</option>
-               </select>
-            </label>
-            <label>Length: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="length"></label>
-         </div>
-         <details>
-            <summary><strong>Material Cost Details</strong></summary>
-            <div class="feeder-config">
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 1</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder1Denier" value="165"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder1Rate" value="250"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 2</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder2Denier" value="250"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder2Rate" value="315"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 3</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder3Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder3Rate" value="200"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 4</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder4Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder4Rate" value="200"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 5</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder5Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder5Rate" value="200"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 6</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder6Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder6Rate" value="200"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 7</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder7Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder7Rate" value="200"></label>
-               </div>
-               <div class="feeder-config-item">
-                  <div class="feeder-header">Feeder 8</div>
-                  <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder8Denier" value="155"></label>
-                  <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder8Rate" value="200"></label>
-               </div>
+      <label>Pick on Loom: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick"></label>
+      <label>
+         Panno (Machine Width): 
+         <select id="panno" class="compact-input">
+            <option value="50">50</option>
+            <option value="150">150</option>
+         </select>
+      </label>
+      <label>Length: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="length"></label>
+      <details>
+         <summary><strong>Material Cost Details</strong></summary>
+         <div class="feeder-config">
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 1</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder1Denier" value="165"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder1Rate" value="250"></label>
             </div>
-            <div class="material-wrapper">
-               <fieldset>
-                  <legend>Warp</legend>
-                  <label>Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpDenier" value="50"></label>
-                  <label>Tar: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpTar" value="28400"></label>
-                  <label>Cost per Kg (₹): <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpCostInput" value="315"></label>
-               </fieldset>
-               <fieldset>
-                  <legend>Other</legend>
-                  <label>Job Rate: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="jobRate" value="0.22"></label>
-                  <label>Fixed Cost: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="fixedCost" value="35"></label>
-               </fieldset>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 2</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder2Denier" value="250"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder2Rate" value="315"></label>
             </div>
-         </details>
-         <div class="result" id="cutOutput">Fabric Cut: —</div>
-         <div class="result" id="warpCost">Warp Cost: —</div>
-         <div class="table-wrap">
-            <table>
-               <thead>
-                  <tr>
-                     <th>Feeder</th>
-                     <th>Pick</th>
-                     <th>Cards</th>
-                     <th>Yarn Weight (kg)</th>
-                     <th>Yarn Cost (₹)</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>Feeder 1</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick1" disabled></td>
-                     <td><span id="cards1">—</span></td>
-                     <td><span id="weight1">—</span></td>
-                     <td><span id="yarn1">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 2</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick2" disabled></td>
-                     <td><span id="cards2">—</span></td>
-                     <td><span id="weight2">—</span></td>
-                     <td><span id="yarn2">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 3</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick3" disabled></td>
-                     <td><span id="cards3">—</span></td>
-                     <td><span id="weight3">—</span></td>
-                     <td><span id="yarn3">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 4</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick4" disabled></td>
-                     <td><span id="cards4">—</span></td>
-                     <td><span id="weight4">—</span></td>
-                     <td><span id="yarn4">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 5</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick5" disabled></td>
-                     <td><span id="cards5">—</span></td>
-                     <td><span id="weight5">—</span></td>
-                     <td><span id="yarn5">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 6</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick6" disabled></td>
-                     <td><span id="cards6">—</span></td>
-                     <td><span id="weight6">—</span></td>
-                     <td><span id="yarn6">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 7</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick7" disabled></td>
-                     <td><span id="cards7">—</span></td>
-                     <td><span id="weight7">—</span></td>
-                     <td><span id="yarn7">—</span></td>
-                  </tr>
-                  <tr>
-                     <td>Feeder 8</td>
-                     <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick8" disabled></td>
-                     <td><span id="cards8">—</span></td>
-                     <td><span id="weight8">—</span></td>
-                     <td><span id="yarn8">—</span></td>
-                  </tr>
-               </tbody>
-            </table>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 3</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder3Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder3Rate" value="200"></label>
+            </div>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 4</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder4Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder4Rate" value="200"></label>
+            </div>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 5</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder5Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder5Rate" value="200"></label>
+            </div>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 6</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder6Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder6Rate" value="200"></label>
+            </div>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 7</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder7Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder7Rate" value="200"></label>
+            </div>
+            <div class="feeder-config-item">
+               <div class="feeder-header">Feeder 8</div>
+               <label class="compact-label">Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder8Denier" value="155"></label>
+               <label class="compact-label">₹/Kg: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" class="compact-input" id="feeder8Rate" value="200"></label>
+            </div>
          </div>
-         <br>
-         <label>Sell Rate: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="sellRate" disabled></label>
-         <div class="results-grid">
-            <div class="result" id="totalCardsResult">Total Cards: —</div>
-            <div class="result" id="avgPickResult">Average Pick: —</div>
-            <div class="result" id="totalCostResult">Total Cost: —</div>
-            <div class="result" id="sellJobResult">Sell Job: —</div>
+         <div class="material-wrapper">
+            <fieldset>
+               <legend>Warp</legend>
+               <label>Denier: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpDenier" value="50"></label>
+               <label>Tar: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpTar" value="28400"></label>
+               <label>Cost per Kg (₹): <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="warpCostInput" value="315"></label>
+            </fieldset>
+            <fieldset>
+               <legend>Other</legend>
+               <label>Job Rate: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="jobRate" value="0.22"></label>
+               <label>Fixed Cost: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="fixedCost" value="35"></label>
+            </fieldset>
          </div>
-
-         <!-- Save Design Section -->
+      </details>
+      <div class="result" id="cutOutput">Fabric Cut: —</div>
+      <div class="result" id="warpCost">Warp Cost: —</div>
+      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+         <table>
+            <thead>
+               <tr>
+                  <th>Feeder</th>
+                  <th>Pick</th>
+                  <th>Cards</th>
+                  <th>Yarn Weight (kg)</th>
+                  <th>Yarn Cost (₹)</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td>Feeder 1</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick1" disabled></td>
+                  <td><span id="cards1">—</span></td>
+                  <td><span id="weight1">—</span></td>
+                  <td><span id="yarn1">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 2</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick2" disabled></td>
+                  <td><span id="cards2">—</span></td>
+                  <td><span id="weight2">—</span></td>
+                  <td><span id="yarn2">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 3</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick3" disabled></td>
+                  <td><span id="cards3">—</span></td>
+                  <td><span id="weight3">—</span></td>
+                  <td><span id="yarn3">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 4</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick4" disabled></td>
+                  <td><span id="cards4">—</span></td>
+                  <td><span id="weight4">—</span></td>
+                  <td><span id="yarn4">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 5</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick5" disabled></td>
+                  <td><span id="cards5">—</span></td>
+                  <td><span id="weight5">—</span></td>
+                  <td><span id="yarn5">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 6</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick6" disabled></td>
+                  <td><span id="cards6">—</span></td>
+                  <td><span id="weight6">—</span></td>
+                  <td><span id="yarn6">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 7</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick7" disabled></td>
+                  <td><span id="cards7">—</span></td>
+                  <td><span id="weight7">—</span></td>
+                  <td><span id="yarn7">—</span></td>
+               </tr>
+               <tr>
+                  <td>Feeder 8</td>
+                  <td><input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="pick8" disabled></td>
+                  <td><span id="cards8">—</span></td>
+                  <td><span id="weight8">—</span></td>
+                  <td><span id="yarn8">—</span></td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+      <br>
+      <label>Sell Rate: <input type="number" step="0.01" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="sellRate" disabled></label>
+      <div class="result" id="totalCardsResult">Total Cards: —</div>
+      <div class="result" id="avgPickResult">Average Pick: —</div>
+      <div class="result" id="totalCostResult">Total Cost: —</div>
+      <div class="result" id="sellJobResult">Sell Job: —</div>
          <button type="button" class="btn-primary" id="openSaveBoxBtn" disabled>Save Design</button>
          <div class="save-box" id="saveDesignBox" style="display: none;">
             <h3>Save This Design</h3>
@@ -627,40 +380,29 @@
             <div class="save-msg" id="saveStatusMsg"></div>
          </div>
       </div>
-
-      <!-- PAGE 2: SAVED DESIGNS -->
+      <div class="nav-tabs">
+         <button type="button" class="nav-tab active" id="tabCalc" onclick="switchTab('calc')">Calculator</button>
+         <button type="button" class="nav-tab" id="tabSaved" onclick="switchTab('saved')">Saved Designs <span class="badge" id="savedCountBadge">0</span></button>
+      </div>
       <div id="savedDesignsPage" style="display: none;">
          <div class="filter-bar">
-            <div class="full-width">
-               <input type="search" id="searchDesignInput" placeholder="Search by design name...">
-            </div>
-            <div>
-               <select id="filterPannoSelect" class="compact-input">
-                  <option value="all">All Panno</option>
-                  <option value="50">Panno 50</option>
-                  <option value="150">Panno 150</option>
-               </select>
-            </div>
-            <div>
-               <select id="sortDesignSelect" class="compact-input">
-                  <option value="newest">Newest First</option>
-                  <option value="oldest">Oldest First</option>
-                  <option value="costLow">Cost: Low to High</option>
-                  <option value="costHigh">Cost: High to Low</option>
-                  <option value="name">Name: A to Z</option>
-               </select>
-            </div>
+            <div class="full-width"><input type="search" id="searchDesignInput" placeholder="Search by design name..."></div>
+            <div><select id="filterPannoSelect" class="compact-input"><option value="all">All Panno</option><option value="50">Panno 50</option><option value="150">Panno 150</option></select></div>
+            <div><select id="sortDesignSelect" class="compact-input">
+               <option value="newest">Newest First</option><option value="oldest">Oldest First</option>
+               <option value="costLow">Cost: Low to High</option><option value="costHigh">Cost: High to Low</option><option value="name">Name: A to Z</option>
+            </select></div>
          </div>
-
          <div id="savedDesignsList" class="design-grid"></div>
       </div>
-
-      <!-- Fullscreen Photo Viewer -->
       <div id="imgModal" class="img-modal" role="dialog" aria-modal="true" aria-label="Design photo viewer">
          <img id="imgModalSrc" src="" alt="Full Design">
       </div>
-
       <button id="installBtn" class="install-btn">Install App</button>
       <script src="app.js"></script>
    </body>
+
 </html>
+
+
+
